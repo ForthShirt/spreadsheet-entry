@@ -232,7 +232,7 @@ t=TT(t)
 if fe(t):return t
 return N(len(t[1]))
 def EC(k,c,vis):
-if k in c['computed']:return c['computed'][k]
+if k in c['comp']:return c['comp'][k]
 if k in vis:return Er('
 cell=c['cells'].get(k)
 if not cell:return Z()
@@ -240,11 +240,11 @@ if cell[0]=='v':return cell[1]
 vis.add(k)
 r=ev(cell[1],c,vis)
 vis.discard(k)
-c['computed'][k]=r
+c['comp'][k]=r
 return r
 for id in sorted(os.listdir(I)):
 cells=pw(open(os.path.join(I,id,'workbook.txt')).read())
-c={'cells':cells,'computed':{},'visiting':set()}
+c={'cells':cells,'comp':{},'vist':set()}
 res=[]
 for k,cell in cells.items():
 if cell[0]!='f':continue
